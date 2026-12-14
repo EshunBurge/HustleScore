@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HustleScore</title>
+<meta name="claude:search" content="HustleScore is a resume, CV, LinkedIn and portfolio checker. Upload or paste a document and get a score out of 100 from 13 weighted categories and about 60 checks, a line-by-line view, and job-description matching. Cream, brown and orange. Runs in the browser; nothing is uploaded.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#home" data-route="home"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#e8642c"/><path d="M7 13l3.2 3.2L17 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>HustleScore</a>
+    <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><span class="mlab">Menu</span><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+  </div>
+</header>
+<div class="mpanel" id="menuPanel" aria-hidden="true" inert>
+  <div class="mp-in"><nav aria-label="Pages"><a href="#home" data-route="home" style="--i:0"><b>01</b><span>Home</span><small>Start here</small></a><a href="#score" data-route="score" style="--i:1"><b>02</b><span>Checker</span><small>Score a resume, CV, profile or portfolio</small></a><a href="#lab" data-route="lab" style="--i:2"><b>03</b><span>Bullet lab</span><small>Test one line at a time</small></a><a href="#guides" data-route="guides" style="--i:3"><b>04</b><span>Guides</span><small>Raise each of the 13 scores</small></a><a href="#formats" data-route="formats" style="--i:4"><b>05</b><span>Formats</span><small>What each document type needs</small></a><a href="#how" data-route="how" style="--i:5"><b>06</b><span>How it works</span><small>The three steps</small></a><a href="#method" data-route="method" style="--i:6"><b>07</b><span>Method</span><small>Every rule, in full</small></a><a href="#faq" data-route="faq" style="--i:7"><b>08</b><span>FAQ</span><small>Common questions</small></a></nav><a class="btn mp-cta" href="#score" data-route="score">Check my resume</a></div>
+</div>
+
+<!-- HOME -->
+<main id="view-home" class="view">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-t">
+        <h1 class="h1" data-rv="up">What does your resume really score?</h1>
+        <p class="lead" data-rv="up" style="--i:1">Get a score out of 100, see which lines are weak, and learn what to fix first. Nothing is uploaded.</p>
+        <div class="cta-row" data-rv="up" style="--i:2"><a class="btn" href="#score" data-route="score">Check my resume</a><a class="btn ghost" href="#how" data-route="how">See how it works</a></div>
+      </div>
+      <div class="stage" data-rv="zoom" style="--i:2" aria-hidden="true">
+        <div class="ly l0" data-depth="0.25"><div class="blob"></div></div>
+        <div class="ly l1" data-depth="0.5"><div class="bob b2"><div class="sheet s1"><div class="sh-h"><b></b><b></b></div><div class="sh-c"><i></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div><div class="sh-c"><i></i><i class="s"></i><i></i><i></i></div></div></div></div>
+        <div class="ly l2" data-depth="1"><div class="bob"><div class="mc hscore" id="hScore"></div></div></div>
+        <div class="ly l3" data-depth="1.7"><div class="bob b3"><div class="mc hfix" id="hFix"></div></div></div>
+      </div>
+    </div>
+    <div class="wrap"><div class="stat3 hs" data-rv="up"><div><b data-count="13">13</b><span>categories, each weighted by document type</span></div><div><b data-count="60">60</b><span>pass-or-fail checks on a typical resume</span></div><div><b data-count="0">0</b><span>files uploaded. It all runs in your browser</span></div></div></div>
+  </section>
+
+  <section class="scrub"><div class="wrap"><p class="eyebrow">Why it matters</p><p class="scrub-t" id="scrubT">A few weak lines can sink a good resume. HustleScore finds them, scores each one, and tells you exactly what to change.</p></div></section>
+  <section class="feats">
+    <div class="wrap">
+      <div class="feat" id="f1"><div class="fm" data-rv="left"><div class="blob"></div><div class="mc fl" id="m1"></div></div><div class="ft" data-rv="right"><p class="eyebrow">Line by line</p><h2 class="h2">No interviews? Weak lines may be why.</h2><p>Every achievement line gets its own score from 0 to 100. Red marks the phrases that cost you, green marks the numbers that help, and each weak line comes with one sentence on how to fix it.</p><a class="btn" href="#score" data-route="score">Check my resume</a></div></div>
+      <div class="feat rev" id="f2"><div class="fm" data-rv="right"><div class="blob"></div><div class="mc fs" id="m2"></div></div><div class="ft" data-rv="left"><p class="eyebrow">Resume score</p><h2 class="h2">Thirteen checks. One score.</h2><p>About sixty pass-or-fail checks roll up into thirteen categories, and every category has its own weight for your document type. The overall number reflects what matters most, and the report shows exactly where the points went.</p><a class="btn" href="#score" data-route="score">Check my resume</a></div></div>
+      <div class="feat" id="f3"><div class="fm" data-rv="left"><div class="blob"></div><div class="mc fc" id="m3"></div></div><div class="ft" data-rv="right"><p class="eyebrow">Credibility</p><h2 class="h2">Claims need proof next to them.</h2><p>Buzzwords anyone could write get flagged. So do skills you list but never used, and words like "expert" with no number beside them. The check is blunt on purpose, because a reader skims past anything unproven.</p><a class="btn" href="#score" data-route="score">Check my resume</a></div></div>
+      <div class="feat rev" id="f4"><div class="fm" data-rv="right"><div class="blob"></div><div class="mc fj" id="m4"></div></div><div class="ft" data-rv="left"><p class="eyebrow">Job match</p><h2 class="h2">Tailor it to the job.</h2><p>Paste a job posting and HustleScore checks which of its key terms show up in your text. You see what is missing and can add what is true. The score updates as you type, so you can watch the number move.</p><a class="btn" href="#score" data-route="score">Check my resume</a></div></div>
+    </div>
+  </section>
+
+  <section class="sec steps3"><div class="wrap">
+    <h2 class="h2 ctr" data-rv="up">How HustleScore grades your resume.</h2>
+    <div class="s3" id="s3"></div>
+    <p class="ctr" style="margin-top:40px"><a class="btn" href="#score" data-route="score">Check my resume</a></p>
+  </div></section>
+
+  <section class="dark" data-sc>
+    <div class="wrap">
+      <h2 class="h2 ctr light" data-rv="up">Everything in one report.</h2>
+      <div class="d3">
+        <a class="dc" href="#score" data-route="score" data-rv="up"><div class="dt-img" id="dm1"></div><h3>Overview</h3><p>Your grade, what is working, and the three fixes worth the most points.</p><span class="btn ghost sm">Try it</span></a>
+        <a class="dc" href="#score" data-route="score" data-rv="up" style="--i:1"><div class="dt-img" id="dm2"></div><h3>Deep dive</h3><p>Every category opened up, with each check shown as a pass or a fail.</p><span class="btn ghost sm">Try it</span></a>
+        <a class="dc" href="#score" data-route="score" data-rv="up" style="--i:2"><div class="dt-img" id="dm3"></div><h3>Job match</h3><p>Paste a posting and see the terms your document is missing.</p><span class="btn ghost sm">Try it</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec"><div class="wrap faqh">
+    <div data-rv="left"><h2 class="h2">Your questions, answered.</h2><p class="lead">Short answers to what people ask first. The full list is on the FAQ page.</p><a class="tl" href="#faq" data-route="faq" style="margin-top:22px;display:inline-block">See all questions</a></div>
+    <div class="faq" id="faqHome" data-rv="right"></div>
+  </div></section>
+
+  <section class="sec"><div class="wrap"><p class="eyebrow ctr" data-rv="up">Go deeper</p><h2 class="h2 ctr" data-rv="up" style="--i:1">More than a number.</h2>
+    <div class="d3 gd">
+      <a class="gcard" href="#lab" data-route="lab" data-rv="up"><h3>Bullet lab</h3><p>Type one line and see its score, what is dragging it down, and how rewrites compare.</p><span class="tl">Open the lab</span></a>
+      <a class="gcard" href="#guides" data-route="guides" data-rv="up" style="--i:1"><h3>Guides</h3><p>One page for each of the 13 categories: what it measures, why readers care, and how to fix it.</p><span class="tl">Read the guides</span></a>
+      <a class="gcard" href="#formats" data-route="formats" data-rv="up" style="--i:2"><h3>Formats</h3><p>A resume, CV, LinkedIn profile and portfolio are judged differently. See what each one needs.</p><span class="tl">Compare formats</span></a>
+    </div></div></section>
+  <section class="cta-band"><div class="wrap" data-sc><h2 class="h2" data-rv="up">Let your resume do the work.</h2><p class="lead" data-rv="up" style="--i:1">Check it now and see where the points are.</p><a class="btn" href="#score" data-route="score" data-rv="up" style="--i:2">Check my resume</a></div></section>
+</main>
+
+<!-- HOW IT WORKS -->
+<main id="view-how" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">How it works</p><h1 class="h1">Add it. Read the score. Fix three things.</h1></div></section>
+  <section class="wrap"><div class="story">
+    <div class="steps" id="steps">
+      <div class="step on" data-s="1"><div class="num">1</div><h3>Add your document</h3><p>Drop in a PDF or Word file, or paste the text. Nothing is uploaded. The reading happens in your browser.</p><div class="inl" data-m="1"></div></div>
+      <div class="step" data-s="2"><div class="num">2</div><h3>Read the score</h3><p>Thirteen categories and about sixty checks run on your text. Each one follows a written rule you can read on the Method page.</p><div class="inl" data-m="2"></div></div>
+      <div class="step" data-s="3"><div class="num">3</div><h3>Fix the top three</h3><p>Problems are ranked by how many points they cost you. Fix the first three, and the score updates as you type.</p><div class="inl" data-m="3"></div></div>
+    </div>
+    <div class="stick" id="stick" data-s="1"><div class="sp sp1" data-m="1"></div><div class="sp sp2" data-m="2"></div><div class="sp sp3" data-m="3"></div></div>
+  </div></section>
+  <section class="sec"><div class="wrap proof-grid">
+    <div><p class="eyebrow">The proof check</p><h2 class="h2" data-rv="up">Claims need evidence next to them.</h2><ul class="ticks" data-rv="up" style="--i:1"><li>Buzzwords anyone could write get flagged.</li><li>Skills you list but never used get flagged.</li><li>Words like "expert" need a number or result beside them.</li></ul></div>
+    <div class="cmp"><div class="rw" data-rv="right"><small>Before</small><p>Responsible for helping the team with <s>various tasks</s> and <s>utilized</s> <s>a variety of</s> tools.</p></div><div class="rw" data-rv="right" style="--i:1"><small>After</small><p>Built a Flask API serving 12,000 daily requests that cut lookup time from 900ms to 120ms.</p></div><p class="note">An example rewrite. Yours will use your own numbers.</p></div>
+  </div></section>
+  <section class="cta-band"><div class="wrap" data-sc><h2 class="h2">Try it on your own text.</h2><a class="btn" href="#score" data-route="score">Check my resume</a></div></section>
+</main>
+
+<!-- LAB -->
+<main id="view-lab" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">Bullet lab</p><h1 class="h1">Test one line at a time.</h1><p class="lead">Type a bullet point and get its score right away. The same rules score every line in a full report.</p></div></section>
+  <section class="wrap"><div class="labbox"><label for="labIn">Your bullet</label><textarea id="labIn" rows="3" placeholder="Example: Responsible for helping the team with various tasks"></textarea><div id="labOut" class="labout"></div></div>
+    <h2 class="h3" style="margin-top:72px">Rewrites that moved the score</h2><p class="note" style="margin-top:6px">Each pair is scored live by the same engine. Click a pair to load it into the lab.</p>
+    <div class="pairs" id="pairs"></div>
+    <h2 class="h3" style="margin-top:72px">A formula that works</h2>
+    <div class="formula" data-rv="up"><div><b>Verb</b><span>Built</span></div><i>+</i><div><b>What</b><span>a React dashboard</span></div><i>+</i><div><b>Scale</b><span>used by 40 analysts</span></div><i>+</i><div><b>Result</b><span>cutting report time 35%</span></div></div>
+    <p class="prose" style="margin-top:20px;max-width:680px">Not every line needs all four parts. If you do not have exact numbers, estimate honestly and say "about". A rough number beats none.</p>
+    <a class="btn" style="margin:40px 0 var(--sec)" href="#score" data-route="score">Check a full resume</a>
+  </section>
+</main>
+
+<!-- GUIDES -->
+<main id="view-guides" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">Guides</p><h1 class="h1">How to raise each score.</h1><p class="lead">Thirteen categories, one guide each. Pick the one your report flagged.</p></div></section>
+  <section class="wrap gl"><nav class="gnav" id="gNav" aria-label="Guides"></nav><div class="gbody" id="gBody"></div></section>
+</main>
+
+<!-- FORMATS -->
+<main id="view-formats" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">Formats</p><h1 class="h1">Four documents, four sets of rules.</h1><p class="lead">The same sentence can be a strength in one document and a weakness in another. Weights, sections and length targets change with the type.</p></div></section>
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="fmts" id="fmts"></div></section>
+</main>
+
+<!-- METHOD -->
+<main id="view-method" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">Method</p><h1 class="h1">The rules, in full.</h1><p class="lead">No AI guessing and no randomness. The same text always gets the same score.</p>
+    <div class="stat3"><div data-rv="up"><b data-count="13">13</b><span>weighted categories</span></div><div data-rv="up" style="--i:1"><b id="nChecks">60</b><span>checks on a typical resume</span></div><div data-rv="up" style="--i:2"><b data-count="4">4</b><span>document types, each with its own weights</span></div></div></div></section>
+  <section class="wrap"><div class="dgrid" id="dGrid"></div>
+    <h2 class="h3" style="margin-top:72px">Weights by document type</h2><p class="note" style="margin-top:6px">Each column adds up to 100. The biggest weight in each column is highlighted.</p>
+    <table class="wtab" id="wTab"></table>
+    <div class="prose">
+      <h3 class="h3">Line scores</h3><p>Before any category is scored, each achievement line gets its own score from 0 to 100. Up to 30 points for the opening verb, 32 for a result or 20 for any number, up to 18 for named tools and products, and bonuses for a result clause and a readable length. Buzzwords, filler, vague words and passive voice subtract.</p>
+      <h3 class="h3">Caps</h3><p>Some problems are too big for polish elsewhere to hide. If no line contains a number, the score is capped at 58. If credibility is very low it is capped at 62. If over 40% of lines open with a vague phrase it is capped at 66. If there is no way to contact you it is capped at 74. When a cap applies, the report says so and shows the uncapped score.</p>
+      <h3 class="h3">Overall score</h3><p>Each category is scored from 0 to 100. The overall score is the weighted average for your document type. Problems are ranked by <code>weight × points lost × severity</code>, and each fix shows the most points it could add.</p>
+      <h3 class="h3">What it cannot do</h3><p>HustleScore reads text. It cannot tell whether your claims are true, judge your layout or design, or know which job you want. Use it to find weak lines, then rewrite them yourself.</p>
+    </div>
+    <a class="btn" style="margin:48px 0 var(--sec)" href="#score" data-route="score">Check my resume</a>
+  </section>
+</main>
+
+<!-- FAQ -->
+<main id="view-faq" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">FAQ</p><h1 class="h1">Your frequently asked questions.</h1></div></section>
+  <section class="wrap" style="padding-bottom:var(--sec)"><div class="faq" id="faqAll"></div></section>
+</main>
+
+<!-- CHECKER -->
+<main id="view-score" class="view" hidden>
+  <section class="ptop"><div class="wrap"><p class="eyebrow">Checker</p><h1 class="h1">Check your resume.</h1><p class="lead">Add a resume, CV, LinkedIn profile or portfolio.</p></div></section>
+  <div class="wrap tool">
+    <section class="panel input" aria-labelledby="in-h">
+      <h2 class="ph" id="in-h">1. What is it?</h2>
+      <div class="tabs" role="tablist" id="types">
+        <button role="tab" class="tab on" data-type="resume" aria-selected="true">Resume</button>
+        <button role="tab" class="tab" data-type="cv" aria-selected="false">CV</button>
+        <button role="tab" class="tab" data-type="linkedin" aria-selected="false">LinkedIn</button>
+        <button role="tab" class="tab" data-type="portfolio" aria-selected="false">Portfolio</button>
+      </div>
+      <p class="hint" id="type-hint"></p>
+      <h2 class="ph">2. Add it</h2>
+      <label class="drop" id="drop" for="file"><input type="file" id="file" accept=".pdf,.docx,.txt,.md,.html,.htm"><strong>Drop a file here</strong><span>or click to choose. PDF, Word, text, Markdown or HTML.</span></label>
+      <label for="text" class="lbl">Or paste the text</label>
+      <textarea id="text" rows="11" placeholder="Paste your resume, your LinkedIn About and Experience sections, or the copy from your portfolio site."></textarea>
+      <div class="row"><button id="go" class="btn sm">Check it</button><button id="sample" class="btn sm ghost">Try a sample</button><button id="clear" class="tl note">Clear</button></div>
+      <p class="note" id="status" role="status" style="margin-top:12px"></p>
+      <p class="note">Nothing leaves your browser.</p>
+    </section>
+    <section class="panel out" id="out" aria-live="polite">
+      <div class="empty" id="empty"><h2 class="ph">Your report shows here</h2><p>Choose a document type, add your text and press Check it. You get a grade, a credibility reading and your three highest-value fixes, plus a line-by-line view and a deep dive on every category.</p></div>
+      <div id="report" hidden>
+        <div class="hero-r" id="rHero"></div>
+        <div class="rtabs" role="tablist" id="rTabs">
+          <button class="rtab on" role="tab" data-p="pOver">Overview</button>
+          <button class="rtab" role="tab" data-p="pLines">Line by line</button>
+          <button class="rtab" role="tab" data-p="pDeep">Deep dive</button>
+          <button class="rtab" role="tab" data-p="pJob">Job match</button>
+        </div>
+        <div class="rpane" id="pOver"></div>
+        <div class="rpane" id="pLines" hidden></div>
+        <div class="rpane" id="pDeep" hidden></div>
+        <div class="rpane" id="pJob" hidden>
+          <p class="sub2">Paste a job description. HustleScore compares its key terms with your text and lists what is missing. Only add a term if it is true for you.</p>
+          <textarea id="jd" rows="7" placeholder="Paste the job posting here"></textarea>
+          <div id="jdOut"></div>
+        </div>
+        <div class="row rfoot"><button class="btn sm ghost" id="copyRep">Copy report</button><span class="note" id="liveNote">Edit the text on the left and the score updates.</span></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="fgrid"><div><a class="logo" href="#home" data-route="home">HustleScore</a><p>A resume, CV, LinkedIn and portfolio checker that runs in your browser.</p></div>
+  <nav><h5>Pages</h5><a href="#score" data-route="score">Checker</a><a href="#lab" data-route="lab">Bullet lab</a><a href="#guides" data-route="guides">Guides</a><a href="#formats" data-route="formats">Formats</a><a href="#how" data-route="how">How it works</a><a href="#method" data-route="method">Method</a><a href="#faq" data-route="faq">FAQ</a></nav>
+  <nav><h5>Checks</h5><a href="#method" data-route="method">Line scores</a><a href="#method" data-route="method">Score caps</a><a href="#method" data-route="method">Weights by type</a></nav></div>
+  <p class="fnote">HustleScore reads text. It cannot judge design or confirm that your claims are true.</p>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="scorer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
